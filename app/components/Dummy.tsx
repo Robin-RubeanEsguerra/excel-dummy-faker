@@ -8,7 +8,13 @@ import { faker } from "@faker-js/faker";
 
 type ColumnConfig = {
   value: string;
-  method: "blank" | "number" | "increment" | "replicate" | "randomName";
+  method:
+    | "blank"
+    | "number"
+    | "increment"
+    | "incrementList"
+    | "replicate"
+    | "randomName";
   dataType: "text" | "number" | "date" | "email";
 };
 
@@ -225,6 +231,15 @@ function Dummy() {
 
             case "increment":
               value = incrementValue(config.value, rowIndex + 1);
+              break;
+
+            case "incrementList":
+              value = config.value
+                .split(",")
+                .map((part) =>
+                  incrementValue(part.trim(), rowIndex + 1),
+                )
+                .join(", ");
               break;
 
             case "replicate":
@@ -468,6 +483,7 @@ function Dummy() {
                 <option value="blank">Blank</option>
                 <option value="number">Randomize</option>
                 <option value="increment">Increment</option>
+                <option value="incrementList">Increment List (A, B)</option>
                 <option value="replicate">Replicate</option>
                 <option value="randomName">Random Name (Faker)</option>
               </select>
